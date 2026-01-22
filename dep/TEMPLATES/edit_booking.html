@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-white">
+                    <h3 class="mb-0 text-center">تعديل الحجز</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <!-- عرض الأخطاء العامة -->
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                            {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label">تاريخ الحجز</label>
+                            {{ form.booking_date }}
+                            {% if form.booking_date.errors %}
+                            <div class="text-danger">{{ form.booking_date.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">وقت الحجز</label>
+                            {{ form.booking_time }}
+                            {% if form.booking_time.errors %}
+                            <div class="text-danger">{{ form.booking_time.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">عدد الأفراد</label>
+                            {{ form.guest_count }}
+                            {% if form.guest_count.errors %}
+                            <div class="text-danger">{{ form.guest_count.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">طلبات خاصة</label>
+                            {{ form.special_request }}
+                            {% if form.special_request.errors %}
+                            <div class="text-danger">{{ form.special_request.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">✅ حفظ التعديلات</button>
+                            <a href="{% url 'my_bookings' %}" class="btn btn-secondary">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

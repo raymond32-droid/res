@@ -1,0 +1,40 @@
+{% load static %}
+<nav>
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <a href="{% url 'home' %}">🍽️ مطعم الذوق الراقي</a>
+    </div>
+    <button class="mobile-toggle">☰</button>
+    <ul class="navbar-menu">
+      <li><a href="{% url 'home' %}">الرئيسية</a></li>
+      <li><a href="{% url 'menu' %}">القائمة</a></li>
+      <li><a href="{% url 'about' %}">من نحن</a></li>
+      <li><a href="{% url 'contacts' %}">اتصل بنا</a></li>
+
+      <!-- Cart Link -->
+      <li>
+        <a href="{% url 'cart_view' %}" style="display: flex; align-items: center; gap: 5px;">
+          <i class="fas fa-shopping-cart"></i>
+          {% if request.session.cart and request.session.cart|length > 0 %}
+          <span
+            style="background: #d4af37; color: #000; padding: 2px 6px; border-radius: 50%; font-size: 0.8rem; font-weight: bold;">{{request.session.cart|length }}</span>
+          {% endif %}
+        </a>
+      </li>
+
+      {% if user.is_authenticated %}
+      <!-- Logged In -->
+      <li>
+        <span style="color: #666; font-size: 0.9rem;">مرحباً, {{ user.username }}</span>
+      </li>
+      <li><a href="{% url 'my_bookings' %}">📅 حجوزاتي</a></li>
+      <li><a href="{% url 'book_table' %}" class="btn btn-primary" style="padding: 0.5rem 1rem;">احجز الآن</a></li>
+      <li><a href="{% url 'logout' %}" style="color: #d44;">خروج</a></li>
+      {% else %}
+      <!-- Guest -->
+      <li><a href="{% url 'login' %}">دخول</a></li>
+      <li><a href="{% url 'signup' %}" class="btn btn-primary" style="padding: 0.5rem 1rem;">حساب جديد</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>

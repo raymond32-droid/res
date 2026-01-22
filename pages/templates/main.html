@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}الصفحة الرئيسية{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>مرحباً بك في مطعمنا</h1>
+    <p>تجربة طعام فاخرة لا تُنسى مع أفضل الأطباق والخدمة الراقية</p>
+    <div class="mt-4">
+      <a href="{% url 'menu' %}" class="btn btn-primary">استكشف القائمة</a>
+      <a href="{% url 'book_table' %}" class="btn btn-secondary" style="margin-left: 1rem;">احجز طاولة</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       FEATURED DISHES SECTION
+       ============================================ -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">أبرز الأطباق</h2>
+    <div class="grid grid-3">
+      <!-- Dish 1 -->
+      <div class="card">
+        <img src="{% static 'assets/images/dish-1.jpg' %}" alt="ستيك فيليه مشوي" class="card-image"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%231a1a1a%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23808080%22 font-size=%2220%22%3Eستيك فيليه%3C/text%3E%3C/svg%3E'">
+        <div class="card-content">
+          <h3 class="card-title">ستيك فيليه مشوي</h3>
+          <p class="card-description">لحم بقري فاخر مشوي على الفحم مع صلصة خاصة</p>
+          <p class="card-price">150 ريال</p>
+        </div>
+      </div>
+
+      <!-- Dish 2 -->
+      <div class="card">
+        <img src="{% static 'assets/images/dish-2.jpg' %}" alt="سمك السلمون المشوي" class="card-image"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%231a1a1a%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23808080%22 font-size=%2220%22%3Eسمك السلمون%3C/text%3E%3C/svg%3E'">
+        <div class="card-content">
+          <h3 class="card-title">سمك السلمون المشوي</h3>
+          <p class="card-description">سمك سلمون طازج مشوي مع أعشاب عطرية</p>
+          <p class="card-price">120 ريال</p>
+        </div>
+      </div>
+
+      <!-- Dish 3 -->
+      <div class="card">
+        <img src="{% static 'assets/images/dish-3.jpg' %}" alt="باستا الكريمة" class="card-image"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%231a1a1a%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23808080%22 font-size=%2220%22%3Eباستا الكريمة%3C/text%3E%3C/svg%3E'">
+        <div class="card-content">
+          <h3 class="card-title">باستا الكريمة بالفطر</h3>
+          <p class="card-description">باستا إيطالية فاخرة بصلصة الكريمة والفطر</p>
+          <p class="card-price">85 ريال</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       ABOUT SECTION
+       ============================================ -->
+<section class="section bg-dark">
+  <div class="container">
+    <h2 class="section-title">عن المطعم</h2>
+    <div class="grid grid-2" style="align-items: center;">
+      <div>
+        <p>مطعم الذوق الراقي هو وجهتك المفضلة للاستمتاع بتجربة طعام عالمية فاخرة في بيئة أنيقة وهادئة.</p>
+        <p>نقدم أفضل الأطباق المحضرة بعناية فائقة من قبل طهاة محترفين بخبرة عالمية.</p>
+        <p>منذ تأسيسنا عام 2015، نسعى لتقديم خدمة استثنائية وأطباق لا تُنسى.</p>
+        <div class="mt-4">
+          <a href="{% url 'about' %}" class="btn btn-primary">تعرف على المزيد</a>
+        </div>
+      </div>
+      <div>
+        <img src="{% static 'assets/images/restaurant.jpg' %}" alt="صورة المطعم" class="card-image"
+          style="height: 300px; border-radius: 8px;"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%231a1a1a%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23808080%22 font-size=%2224%22%3Eصورة المطعم%3C/text%3E%3C/svg%3E'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       CALL TO ACTION SECTION
+       ============================================ -->
+<section class="section bg-darker text-center">
+  <div class="container">
+    <h2 style="margin-bottom: 1rem;">هل أنت جاهز لتجربة فريدة؟</h2>
+    <p style="margin-bottom: 2rem; font-size: 1.1rem;">احجز طاولتك الآن واستمتع بأفضل الأطباق</p>
+    <a href="{% url 'book_table' %}" class="btn btn-primary">احجز الآن</a>
+  </div>
+</section>
+
+{% endblock %}

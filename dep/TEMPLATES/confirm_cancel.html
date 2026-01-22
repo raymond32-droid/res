@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0 text-center">تأكيد إلغاء الحجز</h3>
+                </div>
+                <div class="card-body text-center">
+                    <p class="lead">هل أنت متأكد أنك تريد إلغاء هذا الحجز؟</p>
+
+                    <div class="alert alert-warning">
+                        <strong>التاريخ:</strong> {{ booking.booking_date }} <br>
+                        <strong>الوقت:</strong> {{ booking.booking_time }} <br>
+                        <strong>العدد:</strong> {{ booking.guest_count }}
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-lg">🗑️ نعم، حذف الحجز</button>
+                        <a href="{% url 'my_bookings' %}" class="btn btn-secondary btn-lg">إلغاء</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

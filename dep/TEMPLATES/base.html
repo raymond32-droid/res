@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مطعم فاخر يقدم أشهى الأطباق العالمية والمحلية">
+    <title>مطعم الذوق الراقي - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* All styles moved to static/assets/styles.css */
+    </style>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <main>
+        {% if messages %}
+        <div class="container" style="margin-top: 2rem;">
+            {% for message in messages %}
+            <div class="card p-4 mb-4"
+                style="text-align: center; background-color: #2d2d2d; border: 1px solid #d4af37;">
+                <p style="color: #fff; margin: 0; font-size: 1.1rem;">{{ message }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🍽️ مطعم الذوق الراقي</h3>
+                    <p>مطعم فاخر يقدم أشهى الأطباق العالمية والمحلية بأسعار معقولة.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>الروابط السريعة</h3>
+                    <ul>
+                        <li><a href="{% url 'home' %}">الرئيسية</a></li>
+                        <li><a href="{% url 'menu' %}">خريطة الطعام</a></li>
+                        <li><a href="{% url 'about' %}">من نحن</a></li>
+                        <li><a href="{% url 'contacts' %}">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>ساعات العمل</h3>
+                    <p>الأحد - الخميس: 11:00 - 23:00</p>
+                    <p>الجمعة - السبت: 12:00 - 00:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p>📞 +966 50 123 4567</p>
+                    <p>📧 info@restaurant.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 مطعم الذوق الراقي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'assets/script.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">📅 حجوزاتي</h2>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>تاريخ الحجز</th>
+                    <th>الوقت</th>
+                    <th>عدد الأفراد</th>
+                    <th>الطلبات</th>
+                    <th>العمليات (CRUD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ booking.booking_date }}</td>
+                    <td>{{ booking.booking_time }}</td>
+                    <td>{{ booking.guest_count }}</td>
+                    <td>{{ booking.special_request|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'edit_booking' booking.id %}" class="btn btn-warning btn-sm">✏️ تعديل</a>
+                        <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-danger btn-sm">🗑️ إلغاء</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        لا يوجد لديك حجوزات حالياً. <a href="{% url 'book_table' %}">احجز الآن!</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

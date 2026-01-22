@@ -1,0 +1,134 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<section class="hero" style="padding: 4rem 2rem; min-height: 30vh;">
+    <div class="hero-content">
+        <h1>مراجعة الطلب</h1>
+        <p>الخطوة 3 من 3: المراجعة والتأكيد النهائي</p>
+    </div>
+</section>
+
+<section class="section bg-dark">
+    <div class="container">
+
+        <div class="row" style="display: flex; flex-wrap: wrap; gap: 2rem;">
+
+            <div
+                style="flex: 1; min-width: 300px; background: #222; padding: 2rem; border-radius: 8px; border: 1px solid #333; height: fit-content;">
+                <h3 style="color: #d4af37; margin-bottom: 1.5rem; border-bottom: 1px solid #444; padding-bottom: 10px;">
+                    📝 تفاصيل الحجز</h3>
+
+                <!-- Fixed variables to match view context -->
+                <p style="color: #fff; margin-bottom: 0.5rem;"><strong>الاسم:</strong> {{user.get_full_name|default:user.username }}</p>
+                <p style="color: #fff; margin-bottom: 0.5rem;"><strong>التاريخ:</strong> {{ booking_info.date }}</p>
+                <p style="color: #fff; margin-bottom: 0.5rem;"><strong>الوقت:</strong> {{ booking_info.time }}</p>
+                <p style="color: #fff; margin-bottom: 0.5rem;"><strong>الضيوف:</strong> {{ booking_info.guests }} أشخاص
+                </p>
+
+                {% if booking_info.special %}
+                <p style="color: #aaa; margin-top: 1rem; font-size: 0.9rem;">
+                    <strong>ملاحظات:</strong><br> {{ booking_info.special }}
+                </p>
+                {% endif %}
+
+                <div style="margin-top: 2rem;">
+                    <!-- Fixed URL Name -->
+                    <a href="{% url 'book_table' %}"
+                        style="color: #d4af37; text-decoration: underline; font-size: 0.9rem;">تعديل بيانات الحجز</a>
+                </div>
+            </div>
+
+            <div
+                style="flex: 2; min-width: 300px; background: #222; padding: 2rem; border-radius: 8px; border: 1px solid #333;">
+                <h3 style="color: #d4af37; margin-bottom: 1.5rem; border-bottom: 1px solid #444; padding-bottom: 10px;">
+                    🍽️ الطلبات المختارة</h3>
+
+                {% if cart_items %}
+                <table style="width: 100%; border-collapse: collapse; color: #fff;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #444; text-align: right;">
+                            <th style="padding: 10px;">الوجبة</th>
+                            <th style="padding: 10px;">السعر</th>
+                            <th style="padding: 10px; text-align: center;">الكمية</th>
+                            <th style="padding: 10px;">الإجمالي</th>
+                            <th style="padding: 10px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr style="border-bottom: 1px solid #333;">
+                            <td style="padding: 15px 10px;">{{ item.meal.name }}</td>
+                            <td style="padding: 15px 10px;">{{ item.meal.price }}</td>
+                            <td style="padding: 15px 10px; text-align: center;">
+                                <div
+                                    style="display: inline-flex; align-items: center; gap: 5px; background: #333; padding: 5px; border-radius: 4px;">
+                                    <button onclick="updateCheckout('{{ item.meal.id }}', 'remove')"
+                                        style="background: none; border: none; color: #fff; cursor: pointer;">-</button>
+                                    <span style="min-width: 20px;">{{ item.qty }}</span>
+                                    <button onclick="updateCheckout('{{ item.meal.id }}', 'add')"
+                                        style="background: none; border: none; color: #fff; cursor: pointer;">+</button>
+                                </div>
+                            </td>
+                            <td style="padding: 15px 10px; color: #d4af37;">{{ item.total }}</td>
+                            <td style="padding: 15px 10px; text-align: center;">
+                                <button onclick="updateCheckout('{{ item.meal.id }}', 'delete')"
+                                    style="background: none; border: none; color: #ff4444; cursor: pointer; font-size: 1.2rem;">&times;</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 2rem; text-align: left; border-top: 1px solid #444; padding-top: 1rem;">
+                    <h3 style="color: #fff;">المجموع الكلي: <span style="color: #d4af37;">{{ total_price }} ريال</span>
+                    </h3>
+                </div>
+
+                <!-- Fixed URL Name: confirm_booking -->
+                <form method="POST" action="{% url 'confirm_booking' %}" style="margin-top: 2rem; text-align: center;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary"
+                        style="padding: 1rem 3rem; font-size: 1.2rem; width: 100%;">
+                        ✅ تأكيد وإرسال الطلب
+                    </button>
+                    <p style="color: #888; margin-top: 10px; font-size: 0.9rem;">لن يتم خصم المبلغ الآن، الدفع عند الوصول.</p>
+                </form>
+
+                {% else %}
+                <div style="text-align: center; padding: 2rem;">
+                    <p style="color: #aaa; margin-bottom: 1rem;">لم تقم باختيار أي وجبات.</p>
+                    <!-- Fixed URL Name: menu -->
+                    <a href="{% url 'menu' %}" class="btn btn-primary">العودة للقائمة</a>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function updateCheckout(mealId, action) {
+        // Fixed URL endpoint to match urls.py
+        fetch('/update_cart/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ 'mealId': mealId, 'action': action })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    location.reload();
+                } else {
+                    console.error('Error updating cart:', data);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    }
+</script>
+
+{% endblock content %}

@@ -1,0 +1,22 @@
+{% load static %}
+<aside class="sidebar">
+
+  {% if request.resolver_match.url_name == 'القائمة' %}
+  
+      <h3>تصنيفات الطعام</h3>
+      <ul>
+          <li><a href="?cat=burger">برجر</a></li>
+          <li><a href="?cat=pizza">بيتزا</a></li>
+      </ul>
+
+  {% else %}
+  
+      <h3>القائمة الرئيسية</h3>
+      <ul>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+
+  {% endif %}
+
+</aside>
